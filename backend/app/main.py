@@ -39,7 +39,7 @@ app.include_router(transactions.router, prefix=PREFIX)
 app.include_router(upload.router, prefix=PREFIX)
 
 
-# ── Seed Data ──────────────────────────────────────────────────────────────────
+# ── Seed Data (runs on import to avoid WSGI lifespan deadlocks) ───────────────
 DEFAULT_LOCATIONS = [
     {"name": "Branch 1",  "type": LocationType.branch,    "color_hex": "#6366f1"},
     {"name": "Branch 2",  "type": LocationType.branch,    "color_hex": "#06b6d4"},
@@ -57,27 +57,24 @@ DEFAULT_CATEGORIES = [
     {"name": "Accessories",   "icon": "🛁", "color_hex": "#ec4899"},
 ]
 
-
-@app.on_event("startup")
-def startup():
-    """Create tables and seed defaults on first run."""
+# Create tables and seed defaults instantly during server boot (fixes PythonAnywhere Harakiri)
+try:
     Base.metadata.create_all(bind=engine)
-
     db = SessionLocal()
-    try:
-        # Seed locations
-        if db.query(Location).count() == 0:
-            for data in DEFAULT_LOCATIONS:
-                db.add(Location(**data))
-            db.commit()
+    # Seed locations
+    if db.query(Location).count() == 0:
+        for data in DEFAULT_LOCATIONS:
+            db.add(Location(**data))
+        db.commit()
 
-        # Seed categories
-        if db.query(Category).count() == 0:
-            for data in DEFAULT_CATEGORIES:
-                db.add(Category(**data))
-            db.commit()
-    finally:
-        db.close()
+    # Seed categories
+    if db.query(Category).count() == 0:
+        for data in DEFAULT_CATEGORIES:
+            db.add(Category(**data))
+        db.commit()
+    db.close()
+except Exception as e:
+    print("Database init skipped or failed:", e)
 
 
 @app.get("/")
