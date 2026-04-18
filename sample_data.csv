@@ -1,0 +1,24 @@
+product_name,sku,category,unit,location,quantity,min_stock_level
+PVC Pipe 1 inch,PIPE-001,Pipes,pcs,Branch 1,50,10
+PVC Pipe 1.5 inch,PIPE-002,Pipes,pcs,Branch 1,30,8
+CPVC Pipe 3/4 inch,PIPE-003,Pipes,pcs,Branch 2,40,8
+Basin Mixer Tap,TAP-001,Taps & Valves,pcs,Branch 1,15,5
+Kitchen Sink Tap,TAP-002,Taps & Valves,pcs,Branch 2,20,5
+Wall Mounted Tap,TAP-003,Taps & Valves,pcs,Branch 3,10,3
+Stop Valve 1 inch,TAP-004,Taps & Valves,pcs,Warehouse,80,15
+CPVC Fitting 90 Elbow,FIT-001,Fittings,pcs,Branch 1,120,20
+CPVC Fitting T-Joint,FIT-002,Fittings,pcs,Branch 1,100,20
+CPVC Fitting Reducer,FIT-003,Fittings,pcs,Branch 2,60,15
+Wall PVC Fitting,FIT-004,Fittings,pcs,Warehouse,200,30
+Wash Basin White,BAS-001,Basins,pcs,Branch 1,8,2
+Pedestal Basin,BAS-002,Basins,pcs,Branch 2,6,2
+Counter Top Basin,BAS-003,Basins,pcs,Branch 3,4,1
+Western Toilet,SAN-001,Sanitary Ware,pcs,Branch 1,5,2
+Eastern Toilet,SAN-002,Sanitary Ware,pcs,Branch 2,8,2
+Toilet Seat Cover,SAN-003,Sanitary Ware,pcs,Warehouse,30,5
+Shower Set,ACC-001,Accessories,set,Branch 1,12,3
+Towel Rail,ACC-002,Accessories,pcs,Branch 2,20,5
+Soap Dispenser,ACC-003,Accessories,pcs,Branch 3,15,5
+Floor Tile 60x60,TILE-001,Tiles,sqft,Warehouse,500,100
+Wall Tile 30x60,TILE-002,Tiles,sqft,Warehouse,300,80
+Mosaic Tile,TILE-003,Tiles,sqft,Branch 1,80,20

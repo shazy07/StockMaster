@@ -1,0 +1,19 @@
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Application specific
+backend/stock.db
+
+# OS Files
+.DS_Store
+Thumbs.db
